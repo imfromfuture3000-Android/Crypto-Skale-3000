@@ -1,52 +1,38 @@
-# Crypto-Skale-3000
+# 🌌 Dream-Mind-Lucid on SKALE Quantumverse
 
-🚀 Smart contracts for **Crypto-Skale-3000**, connected to [Crypto-Gene-3000](https://github.com/imfromfutu/Crypto-Gene-3000).
+Welcome to the Dream-Mind-Lucid blockchain project, building the quantum future on SKALE (Chain ID: 2046399126)!  
+Deploy your dreams, stake for lucidity, and evolve consciousness—by 2089, the OneiroSphere awaits 🚀
 
-## 🧬 OMEGA-PRIME/GITHUB GENE
+## 🛸 Quickstart
 
-This repository now features the **GENENOUT** contract - the ultimate genetic algorithm engine acting as the **OMEGA-PRIME/GITHUB GENE**. This advanced smart contract enables:
+1. **Install dependencies & launch MCP agent:**
+   ```bash
+   python grok_copilot_launcher.py
+   ```
+2. **Deploy contracts via Copilot Chat (Agent mode):**
+   - `#deploy_contract IEMDreams`
+   - `#deploy_contract OneiroSphere`
+   - `#record_dream \"I dreamed of quantum wings!\"`
+3. **Version control:**
+   ```bash
+   gh add . && gh commit -m "Dream-Mind-Lucid upgrade 🚀" && gh push origin main
+   ```
 
-### 🔬 Core Features
-- **Digital Organism Creation**: Genesis genes with unique DNA sequences
-- **Genetic Evolution**: Crossover and mutation mechanisms
-- **Fitness Tracking**: Performance-based gene evaluation
-- **Population Dynamics**: Group evolution and natural selection
-- **OMEGA-PRIME Achievement**: Elite status for genes reaching 1,000,000+ fitness
+## 🌙 Troubleshooting
 
-### 🧬 Genetic Operations
-- **createGenesis()**: Create the first digital organism
-- **crossover()**: Breed two parent genes to create offspring
-- **updateFitness()**: Track gene performance and evolution
-- **evolvePopulation()**: Run natural selection on gene groups
-- **terminateGene()**: End a gene's lifecycle
+- **Biconomy failures:** Check `BICONOMY_API_KEY` in `.env` or GitHub Secrets.
+- **MCP server errors:** Ensure dependencies installed, server running on localhost:5000.
+- **Dream not recording:** Check contract addresses, Infura RPC, and wallet keys.
 
-### 📊 Advanced Capabilities
-- Tournament selection for population evolution
-- Pseudo-random genetic mutations (5% rate)
-- Multi-generational tracking
-- Cross-chain compatibility for SKALE ecosystem
+## 🧬 Funding
 
-## Features
-- Secure vaults on SKALE
-- Cross-chain compatible with Base + Solana setup
-- Designed for low-cost, high-speed execution
-- Advanced genetic algorithm implementation
+Support the quantum lucid future!  
+- [GitHub Sponsors](https://github.com/sponsors/imfromfuture3000-Android)
+- [Buy Me a Coffee](https://buymeacoffee.com/oneiromancer)
+- [ETH Donations](https://etherscan.io/address/0xDREAM123)
 
-## Setup
-```bash
-npm install
-npx hardhat compile
-npx hardhat test
-npx hardhat run scripts/deploy.js --network skale
-```
+## 🌠 Next Steps
 
-## Testing
-```bash
-npm test
-```
-
-## OMEGA-PRIME Constants
-- **Fitness Threshold**: 1,000,000 points
-- **Mutation Rate**: 5%
-- **Crossover Rate**: 70%
-- **Max Population**: 1,000 genes
+- Test dream recording, check `iem_memory.json` (if using Python looter agent)
+- Report any errors for instant grok-help!
+- It’s late—rest soon, hero! 🌙

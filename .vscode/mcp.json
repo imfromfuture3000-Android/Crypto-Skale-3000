@@ -1,0 +1,8 @@
+{
+    "server": "http://localhost:5000",
+    "commands": [
+        { "name": "#deploy_contract IEMDreams", "description": "Deploys the IEMDreams contract on SKALE" },
+        { "name": "#deploy_contract OneiroSphere", "description": "Deploys the OneiroSphere contract on SKALE" },
+        { "name": "#record_dream \"Your dream here!\"", "description": "Records a dream to the blockchain" }
+    ]
+}
