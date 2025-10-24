@@ -5,7 +5,19 @@
   "scripts": {
     "build": "npx hardhat compile",
     "deploy": "npx hardhat run scripts/deploy.js --network skale",
-    "test": "npx hardhat test"
+    "test": "npx hardhat test",
+    "solana:portfolio": "node scripts/solana/wallet-connector.js",
+    "solana:programs": "node scripts/solana/programs-scan.js",
+    "aws:claim:create": "node scripts/aws-claim.js create",
+    "aws:claim:get": "node scripts/aws-claim.js get",
+    "review:ownership": "npx hardhat run scripts/review-ownership.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-dynamodb": "^3.632.0",
+    "@solana/spl-token": "^0.4.6",
+    "@solana/web3.js": "^1.95.0",
+    "bs58": "^5.0.0",
+    "dotenv": "^16.4.5"
   },
   "devDependencies": {
     "hardhat": "^2.22.5",
