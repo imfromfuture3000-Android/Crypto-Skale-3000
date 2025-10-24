@@ -105,9 +105,16 @@ contract GENENOUT {
         Gene storage parent2 = genes[_parentId2];
         
         require(parent1.isAlive && parent2.isAlive, "Parents must be alive");
+        require(_parentId1 != _parentId2, "Parents must be distinct");
         
         // Generate offspring DNA through crossover
-        bytes32 offspringDNA = performCrossover(parent1.dnaSequence, parent2.dnaSequence);
+        bytes32 offspringDNA;
+        if (_pseudoRandom() % 100 < CROSSOVER_RATE) {
+            offspringDNA = performCrossover(parent1.dnaSequence, parent2.dnaSequence);
+        } else {
+            // No crossover: inherit DNA from fitter parent (ties favor parent1)
+            offspringDNA = parent1.fitness >= parent2.fitness ? parent1.dnaSequence : parent2.dnaSequence;
+        }
         
         // Apply mutation
         if (_pseudoRandom() % 100 < MUTATION_RATE) {
@@ -226,7 +233,8 @@ contract GENENOUT {
      */
     function performCrossover(bytes32 _dna1, bytes32 _dna2) internal view returns (bytes32) {
         uint256 crossoverPoint = _pseudoRandom() % 256;
-        uint256 mask = (1 << crossoverPoint) - 1;
+        // Use a 256-bit mask; protect against shifting overflow when crossoverPoint == 256
+        uint256 mask = crossoverPoint == 0 ? 0 : (type(uint256).max >> (256 - crossoverPoint));
         
         uint256 dna1Uint = uint256(_dna1);
         uint256 dna2Uint = uint256(_dna2);
@@ -241,7 +249,15 @@ contract GENENOUT {
     function mutate(bytes32 _dna) internal view returns (bytes32) {
         uint256 dnaUint = uint256(_dna);
         uint256 mutationPoint = _pseudoRandom() % 256;
-        dnaUint ^= (1 << mutationPoint); // Flip bit at mutation point
+        // Avoid undefined behavior when shifting by 256
+        if (mutationPoint == 255) {
+            // Flip the highest bit explicitly
+            dnaUint ^= (uint256(1) << 255);
+        } else if (mutationPoint == 0) {
+            dnaUint ^= uint256(1);
+        } else {
+            dnaUint ^= (uint256(1) << mutationPoint);
+        }
         return bytes32(dnaUint);
     }
 
